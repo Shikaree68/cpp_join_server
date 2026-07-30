@@ -55,9 +55,9 @@ using namespace std::string_literals;
             std::ostringstream oss;            
             if (std::string t1_name, t2_name; iss >> t1_name >> t2_name) {
                 if (!tables.contains(t1_name)) {
-                    send_response("ERR no such table: "  +  t1_name + '\n');
+                    send_response("ERR no such table: "s  +  t1_name + '\n');
                 } else if (!tables.contains(t2_name)) {
-                    send_response("ERR no such table: "  +  t2_name + '\n');
+                    send_response("ERR no such table: "s  +  t2_name + '\n');
                 }
                 else {
                     const auto& t1 {tables.at(t1_name).get()};
@@ -68,7 +68,7 @@ using namespace std::string_literals;
                             oss << id << ',' << name << ',' << it->second << '\n';
                         }
                     }
-                    oss << "OK\n";
+                    oss << "OK\n"s;
                     send_response(oss.str());                    
                 }
             }
@@ -76,7 +76,7 @@ using namespace std::string_literals;
                 send_response("ERR invalid arguments\n"s);
             }
         }
-        else if (cmd == "SYMMETRIC_DIFFERENCE") {
+        else if (cmd == "SYMMETRIC_DIFFERENCE"s) {
             auto tables {db_->get_tables()};
             std::ostringstream oss;            
             if (std::string t1_name, t2_name; iss >> t1_name >> t2_name) {
