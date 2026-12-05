@@ -15,7 +15,7 @@ int main(int argc, char* argv[]) {
         io_context.run();
     }
     catch (const std::exception& e) {
-        std::cerr << "Exeption: " << e.what() << '\n';
+        std::cerr << "Exception: " << e.what() << '\n';
     }
     return 0;
 }

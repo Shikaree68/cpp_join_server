@@ -31,9 +31,9 @@ Database::result_t Database::truncate(const std::string& table) {
     std::lock_guard lock(mutex_);
     if (tables_.contains(table)) {
         tables_.at(table).clear();
-        return std::make_pair("Table"s + table + " trancated."s, true);
+        return std::make_pair("Table "s + table + " truncated."s, true);
     }
-    return std::make_pair("Table"s + table + " dose not exist."s, false);;
+    return std::make_pair("Table "s + table + " does not exist."s, false);
 }
 const Database::db_t& Database::get_tables() const {
     std::lock_guard lock(mutex_);
