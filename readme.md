@@ -1,38 +1,97 @@
+<p align="center"><sub><b>Русский</b> · <a href="readme.en.md">English</a></sub></p>
+
 # cpp_join_server
 
 [![CI](https://github.com/Shikaree68/cpp_join_server/actions/workflows/ci.yml/badge.svg)](https://github.com/Shikaree68/cpp_join_server/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
+Асинхронный TCP-сервер на **C++20** и **Boost.Asio** для работы с таблицами
+«ключ — значение» и операциями над множествами.
 
-Асинхронный сервер с операциями над множествами.
+## Возможности
 
-## Работа:
-При запуске нужно указать порт, в конфиге он "8000".
-Создать табилцу можно командой CREATE <table>.
-Вставить в таблиц можно INSERT <table> <id> <name>.
-Получить пересечение таблиц INTERSECTION <table> <table>.
-Получить симметричную разность SYMMETRIC_DIFFERENCE <table> <table>.
+- Асинхронная обработка нескольких TCP-подключений на одном `io_context`.
+- Несколько именованных таблиц, у каждой — отображение `id → строка`.
+- Пересечение и симметрическая разность таблиц.
+- Потокобезопасный доступ к базе через `std::mutex`.
+- Линейный текстовый протокол: одна команда — одна строка.
 
-## Примеры:
+## Команды
 
+| Команда | Назначение |
+| :--- | :--- |
+| `CREATE <table>` | Создать таблицу |
+| `INSERT <table> <id> <name>` | Вставить или заменить строку с ключом `id` |
+| `TRUNCATE <table>` | Очистить таблицу |
+| `INTERSECTION <t1> <t2>` | Пересечение таблиц по ключам |
+| `SYMMETRIC_DIFFERENCE <t1> <t2>` | Симметрическая разность таблиц |
+
+`id` — целое число, `name` — одно слово без пробелов.
+
+### Формат ответов
+
+- `CREATE` — `Table <name> added.` или `Table <name> already exists.`
+- `INSERT` — `OK.` или `No such table: <name>.`
+- `TRUNCATE` — `Table <name> truncated.` или `Table <name> does not exist.`
+- `INTERSECTION` — строки `id,name1,name2`, затем `OK`.
+- `SYMMETRIC_DIFFERENCE` — строки `id|name1|name2|` (отсутствующая сторона
+  пустая), затем `OK`.
+- Ошибки: `ERR unknown command`, `ERR invalid arguments`,
+  `ERR no such table: <name>`.
+
+## Сборка
+
+Нужны компилятор с поддержкой C++20, CMake 3.22+ и Boost (Asio, System).
+
+```bash
+sudo apt install build-essential cmake libboost-all-dev
+
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j
+```
+
+## Запуск
+
+```bash
+./build/cpp_join_server 8000
+```
+
+Пример сессии:
+
+```text
+$ nc localhost 8000
 CREATE A
 Table A added.
-INSERT A 1 "APPLE"
-OK.
-CREATE B 
+CREATE B
 Table B added.
-INSERT B 1 "GREEN"
+INSERT A 1 apple
 OK.
-INSERT A 2 "ORANGE"
+INSERT A 2 orange
+OK.
+INSERT B 1 green
+OK.
+INSERT B 3 pineapple
 OK.
 INTERSECTION A B
-1,"APPLE","GREEN"
+1,apple,green
 OK
 SYMMETRIC_DIFFERENCE A B
-2|"ORANGE"|     |
+2|orange|\t|
+3|\t|pineapple|
 OK
-INSERT B 3 "PINEAPPLE"
-OK.
-SYMMETRIC_DIFFERENCE A B
-2|"ORANGE"|     |
-3|      |"PINEAPPLE"|
-OK
+```
+
+`\t` здесь — символ табуляции в пустой ячейке.
+
+## Структура
+
+```text
+main.cpp              — точка входа, парсинг порта
+server.h              — acceptor и создание сессий
+database/database.*   — таблицы и операции над ними
+database/session.*    — чтение команд и отправка ответов
+```
+
+## Лицензия
+
+MIT. Подробности — в файле [LICENSE](LICENSE).
