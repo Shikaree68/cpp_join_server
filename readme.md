@@ -1,5 +1,8 @@
 # cpp_join_server
 
+[![CI](https://github.com/Shikaree68/cpp_join_server/actions/workflows/ci.yml/badge.svg)](https://github.com/Shikaree68/cpp_join_server/actions/workflows/ci.yml)
+
+
 Асинхронный сервер с операциями над множествами.
 
 ## Работа:
