@@ -23,3 +23,6 @@ jobs:
 
       - name: Build
         run: cmake --build build -j"$(nproc)"
+
+      - name: Integration tests
+        run: python3 tests/integration_test.py build/cpp_join_server

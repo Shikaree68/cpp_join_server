@@ -83,6 +83,17 @@ OK
 
 Here `\t` is a tab character in the empty cell.
 
+## Tests
+
+The integration test starts the built server on a free port, connects over TCP
+and checks every command, including two simultaneous connections:
+
+```bash
+python3 tests/integration_test.py build/cpp_join_server
+```
+
+It uses only the Python standard library and runs in CI after the build.
+
 ## Project layout
 
 ```text
