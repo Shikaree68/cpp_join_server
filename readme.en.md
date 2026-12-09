@@ -8,6 +8,8 @@
 An asynchronous TCP server built with **C++20** and **Boost.Asio** for working
 with key–value tables and set operations.
 
+<p align="center"><img src="docs/demo.gif" alt="Demo: tables, intersection and symmetric difference over TCP" width="720"></p>
+
 ## Features
 
 - Asynchronous handling of multiple TCP connections on a single `io_context`.
@@ -67,7 +69,7 @@ python3 tests/demo.py build/cpp_join_server
 
 ```text
 $ ./build/cpp_join_server 52001
-$ nc localhost 8000
+$ nc localhost 52001
 > CREATE passengers
 Table passengers added.
 > CREATE seats

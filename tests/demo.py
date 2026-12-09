@@ -72,7 +72,7 @@ def main() -> int:
         client = Client(port)
         try:
             print(f"$ {binary} {port}")
-            print("$ nc localhost 8000")
+            print(f"$ nc localhost {port}")
             for command in COMMANDS:
                 print(f"> {command}")
                 for line in client.command(command):

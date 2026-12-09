@@ -8,6 +8,8 @@
 Асинхронный TCP-сервер на **C++20** и **Boost.Asio** для работы с таблицами
 «ключ — значение» и операциями над множествами.
 
+<p align="center"><img src="docs/demo.gif" alt="Демо: таблицы, пересечение и симметрическая разность по TCP" width="720"></p>
+
 ## Возможности
 
 - Асинхронная обработка нескольких TCP-подключений на одном `io_context`.
@@ -67,7 +69,7 @@ python3 tests/demo.py build/cpp_join_server
 
 ```text
 $ ./build/cpp_join_server 52001
-$ nc localhost 8000
+$ nc localhost 52001
 > CREATE passengers
 Table passengers added.
 > CREATE seats
