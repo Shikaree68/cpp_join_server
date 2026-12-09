@@ -26,3 +26,6 @@ jobs:
 
       - name: Integration tests
         run: python3 tests/integration_test.py build/cpp_join_server
+
+      - name: Run demo
+        run: python3 tests/demo.py build/cpp_join_server

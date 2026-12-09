@@ -56,28 +56,36 @@ cmake --build build -j
 ./build/cpp_join_server 8000
 ```
 
-Example session:
+## Demo
+
+`tests/demo.py` starts the server on a free port, runs a scripted session and
+prints the transcript:
+
+```bash
+python3 tests/demo.py build/cpp_join_server
+```
 
 ```text
+$ ./build/cpp_join_server 52001
 $ nc localhost 8000
-CREATE A
-Table A added.
-CREATE B
-Table B added.
-INSERT A 1 apple
+> CREATE passengers
+Table passengers added.
+> CREATE seats
+Table seats added.
+> INSERT passengers 1 Anna
 OK.
-INSERT A 2 orange
+> INSERT passengers 2 Boris
 OK.
-INSERT B 1 green
+> INSERT seats 1 12A
 OK.
-INSERT B 3 pineapple
+> INSERT seats 3 14C
 OK.
-INTERSECTION A B
-1,apple,green
+> INTERSECTION passengers seats
+1,Anna,12A
 OK
-SYMMETRIC_DIFFERENCE A B
-2|orange|\t|
-3|\t|pineapple|
+> SYMMETRIC_DIFFERENCE passengers seats
+2|Boris|\t|
+3|\t|14C|
 OK
 ```
 
